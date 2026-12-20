@@ -1,0 +1,32 @@
+# Ignore everything, then allow only the shared files. The repository root is ~/.claude.
+*
+!.gitignore
+!README.md
+!check.sh
+
+!agents/
+!agents/Explore.md
+!agents/plan-reviewer.md
+!agents/test-writer.md
+!agents/code-reviewer.md
+
+!skills/
+!skills/create-pr/
+!skills/create-pr/**
+!skills/create-issue/
+!skills/create-issue/**
+
+!codex/
+!codex/agents/
+!codex/agents/*.toml
+
+# Never track these, even inside an allowed folder. These lines must stay last.
+.env
+.env.*
+settings.json
+settings.local.json
+*.log
+*.pem
+*.key
+test-results/
+coverage/
