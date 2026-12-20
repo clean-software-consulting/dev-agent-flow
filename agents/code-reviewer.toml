@@ -2,4 +2,4 @@
 name = "code-reviewer"
 description = "Reviews a finished change without knowing how it was written."
 sandbox_mode = "read-only"
-developer_instructions = "Read .codex/skills/create-pr/roles/code-reviewer.md in the project. If that file does not exist, read ~/.codex/skills/create-pr/roles/code-reviewer.md. Follow the file you read. If you cannot read it, stop and say so."
+developer_instructions = "Read .codex/skills/create-pr/roles/code-reviewer.md in the project. If you cannot read it, read ~/.codex/skills/create-pr/roles/code-reviewer.md. Follow the file you read and start your answer with its path. If you cannot read either, stop and say so."
