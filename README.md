@@ -4,9 +4,9 @@ Shared skills and subagents for AI coding agents (Claude Code and Codex).
 The repository root is your tool's folder: `.claude` for Claude Code, `.codex` for Codex, in your home folder or in a project.
 Claude Code uses the `.md` files in `agents/`, Codex uses the `.toml` files. Both use `skills/`.
 
-## Install
+## 1. Install into your home dir
 
-Install in your home folder to use it in every project, or [in one project](#install-in-one-project).
+Install in your home folder to use it in every project, or [in one project](#2-install-in-one-project).
 
 Run this for each tool you use. `git clone` does not work because the folder is not empty:
 
@@ -24,7 +24,7 @@ If a new version stops finding the skills, link each skill folder there.
 
 The agents look for their instructions in the project first, then in the default folder, `~/.claude` or `~/.codex`.
 
-## Install in one project
+## 2. Install in one project
 
 Run these from the project root, which must be a git repository. Start your agent sessions there too.
 The `exclude` lines add the install to `.git/info/exclude`, an ignore list that stays on your machine,
@@ -59,7 +59,27 @@ ln -s ../../.codex/skills/create-issue ../../.codex/skills/create-pr .agents/ski
 - Do not also install it in your home folder: Claude Code would use the home copy of the skills and the project
   copy of the agents.
 
-## Update
+## 3. Usage
+
+Start a new session after installing. In Claude Code, type `/` and the skill name. In Codex, type `$` and the skill name.
+You can also just ask in plain words.
+
+| Skill | What it does | Claude Code | Codex |
+|---|---|---|---|
+| `create-issue` | Writes an issue after searching for duplicates | `/create-issue users cannot reset their password` | `$create-issue users cannot reset their password` |
+| `create-pr` | Implements an issue and prepares the pull request | `/create-pr implement issue 12 and open the PR` | `$create-pr implement issue 12 and open the PR` |
+
+`create-pr` runs these agents for you. It pushes or merges only if you ask. You can also call one by name:
+
+| Agent | What it does | Example |
+|---|---|---|
+| `plan-reviewer` | Reviews a plan before coding starts | `Use the plan-reviewer agent on this plan` |
+| `test-writer` | Writes the acceptance specs before the code | `Use the test-writer agent for this request` |
+| `code-reviewer` | Reviews a finished change | `Use the code-reviewer agent on my current branch` |
+
+Claude Code also gets an `Explore` agent: a read-only code search on a cheaper model, which replaces the built-in one.
+
+## 4. Update
 
 In each folder where you installed it (`.claude` or `.codex`):
 
@@ -67,7 +87,7 @@ In each folder where you installed it (`.claude` or `.codex`):
 git pull --ff-only
 ```
 
-## Warnings
+## 5. Warnings
 
 - **Never run `git clean -x` in `~/.claude` or `~/.codex`.** It deletes your login, settings, history and memory.
 - In a project install, `git clean -x` in the project root deletes the `.agents/skills/` links, and with `-ff`
@@ -77,7 +97,7 @@ git pull --ff-only
   trust, check its `.claude/`, `.codex/` and `.agents/` folders before running them.
 - Everything on `main` is an instruction your agents follow. Review changes as you review code.
 
-## What each project provides
+## 6. What each project provides
 
 - `docs/pr-rules.md`: accounts, branches, checks, reviews and merge rules. It wins over the shared skills.
 - An **Acceptance specs** section in `AGENTS.md` or `CLAUDE.md`: spec folders, the dry-run command and the
