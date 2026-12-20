@@ -1,4 +1,4 @@
-# Ignore everything, then allow only the shared files. The repository root is ~/.claude or ~/.codex.
+# Ignore everything, then allow only the shared files. The repository root is a .claude or .codex folder.
 *
 !.gitignore
 !README.md

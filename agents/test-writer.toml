@@ -2,4 +2,4 @@
 name = "test-writer"
 description = "Owns the acceptance specs and writes them before the implementation."
 sandbox_mode = "workspace-write"
-developer_instructions = "Read ~/.codex/skills/create-pr/roles/test-writer.md and follow it. If you cannot read it, stop and say so."
+developer_instructions = "Read .codex/skills/create-pr/roles/test-writer.md in the project. If you cannot read it, read ~/.codex/skills/create-pr/roles/test-writer.md. Follow the file you read and start your answer with its path. If you cannot read either, stop and say so."

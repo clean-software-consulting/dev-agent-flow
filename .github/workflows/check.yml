@@ -22,6 +22,17 @@ jobs:
             for file in "agents/$name.md" "agents/$name.toml"; do
               [ -f "$file" ] || { echo "missing $file"; status=1; }
             done
+
+            for agent in "md .claude" "toml .codex"; do
+              read -r ext dir <<< "$agent"
+              file="agents/$name.$ext"
+              path="$dir/skills/create-pr/roles/$name.md"
+              # Drop the backticks of the .md agents, so both formats match the same text.
+              for wanted in "Read $path" "read ~/$path" \
+                "start your answer with its path" "If you cannot read either, stop and say so"; do
+                tr -d '`' < "$file" | grep -qF "$wanted" || { echo "$file does not say: $wanted"; status=1; }
+              done
+            done
           done
 
           exit "$status"
