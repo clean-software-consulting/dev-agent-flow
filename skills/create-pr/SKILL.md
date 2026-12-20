@@ -37,8 +37,8 @@ List as **Assumptions** every choice that does not come from the issue, a decisi
 
 1. Read the issue and the ADRs that apply. If a criterion cannot be checked or a needed decision is open, stop.
 2. If the public interface is unclear, build a throwaway spike, then discard or rewrite it.
-3. Write a plan: goal, design, edge cases, assumptions and, for each slice, its public interface.
-   Each slice delivers complete, testable behaviour. Do not write scenarios.
+3. Write a plan: goal, design, edge cases, assumptions and the slices. A slice is a small change that works
+   end to end and can be tested on its own. For each one, give its public interface. Do not write scenarios.
 4. Send the plan to `plan-reviewer`. Address every point or explain why not.
 5. For each slice:
    a. `test-writer` writes the scenarios and step definitions and runs the dry-run.
