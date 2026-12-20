@@ -1,6 +1,6 @@
 ---
 name: create-issue
-description: Create a clear issue that an agent can implement and test, after searching open and closed issues for duplicates. Use when asked to open or write an issue.
+description: Create a clear issue that an agent can implement and test, after searching open and closed issues for duplicates. Use when asked to open or write an issue, or to file a ticket.
 ---
 # Create an issue
 
