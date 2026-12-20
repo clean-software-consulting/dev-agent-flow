@@ -1,0 +1,5 @@
+# For Codex. Claude Code and compatible tools use code-reviewer.md.
+name = "code-reviewer"
+description = "Reviews a finished change without knowing how it was written."
+sandbox_mode = "read-only"
+developer_instructions = "Read ~/.codex/skills/create-pr/roles/code-reviewer.md and follow it. If you cannot read it, stop and say so."
