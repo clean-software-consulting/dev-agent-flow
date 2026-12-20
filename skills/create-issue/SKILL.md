@@ -9,15 +9,16 @@ If the project has `docs/pr-rules.md` or issue rules in `AGENTS.md`, follow them
 **Language.** These instructions are in English, but your output is not necessarily. Write the issue (title, headings and text) in the
 language the project uses for it: what its instructions say, otherwise what its existing issues and docs use.
 
-Before creating, check that the account may do it
-(`gh repo view OWNER/REPO --json viewerPermission`, and `gh auth status` for the account and its scopes).
-An API access error is a blocker, not a reason to switch accounts.
+Before creating, check with the token that will create the issue that the account is the right one
+(`gh api user --jq .login`) and can reach the repository (`gh repo view OWNER/REPO --json viewerPermission`, and
+`gh auth status` for the scopes). `READ` is enough to open an issue in a public repository. An API access error is a
+blocker, not a reason to switch accounts.
 
 1. **Search** open and closed issues with more than one combination of terms (synonyms, module name, English and the
    repository's language): `gh issue list --state all --limit 100 --search`. If the limit is reached, refine the search
    or page through the API before concluding that nothing similar exists. If access or the search fails, fix it or
    report the blocker before creating anything. Read the description and comments of the candidates
-   (`gh issue view N --comments`). If an open issue covers it, propose completing that one. If you cite a closed one,
+   (`gh issue view N --comments`). If an open issue covers it, propose completing that one and edit it only after the user agrees. If you cite a closed one,
    explain what is still unsolved. If they are only related, create the new issue with links to them and say what it
    solves.
 2. **Write:**

@@ -21,8 +21,8 @@ language the project uses for it: what its instructions say, otherwise what its 
 - Check the permission (`gh repo view OWNER/REPO --json viewerPermission`, and `gh auth status` for the scopes). Check
   the account with the same token that will write (`gh api user --jq .login`), because the active `gh` account may be
   another one. An API access error is a blocker, not a reason to switch accounts. Never expose tokens.
-- To resume an issue assigned only to your account, first check the branch, the pull request, its author and the
-  worktree. If two sessions dispute an issue with no branch or pull request, coordinate before editing.
+- To resume work on an issue, first check its assignee, branch, pull request and author, and worktree. If another
+  session may be working on it, coordinate before editing.
 
 ## Worktree and branch
 
@@ -33,7 +33,7 @@ language the project uses for it: what its instructions say, otherwise what its 
 
 ## Parallel implementers
 
-- Before delegating, list the shared files and subjects (contracts, migrations, common tests, lock files, shared
+- If you split slices across implementer subagents, first list the shared files and subjects (contracts, migrations, common tests, lock files, shared
   types) and say who edits each one. Give every implementer the list of the others.
 - With a messaging tool, each implementer announces the files it will edit, agrees before editing a shared one and
   releases them when done. Without it, an implementer does not edit another's file and reports the need instead.
@@ -89,8 +89,10 @@ Only when the user asked you to merge.
 1. Just before merging, check that the pull request is open with the right base, that CI passed on its current head
    commit and that every conversation is answered and resolved.
 2. Merge only the reviewed commit (`gh pr merge N --match-head-commit SHA`), with squash or rebase as the project does.
-3. Parallel pull requests are merged one at a time. After each merge, update the other branches without force push,
-   resolve conflicts and wait for CI again.
-4. If the merge fails, keep the branch. After confirming the pull request is merged and the issue closed, remove only
-   the worktree and branches that this flow created, and only if they have no uncommitted or unpushed work.
+3. Parallel pull requests are merged one at a time. After each merge, update the other branches of this flow: merge
+   the base branch in, or, if the project uses rebase merges, rebase and push with `--force-with-lease`. Resolve
+   conflicts, check the result and wait for CI. The new head commit is then the reviewed one.
+4. If the merge fails, keep the branch. After confirming the pull request is merged (`gh pr view N --json state`) and
+   any issue it closes is closed, remove only the worktree and branches that this flow created, and only if they have no
+   uncommitted changes and no commits missing from the pull request.
 5. Check off the completed acceptance criteria. What became a separate issue links to it.
