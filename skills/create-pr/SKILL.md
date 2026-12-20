@@ -9,6 +9,9 @@ You orchestrate. Do not ask for approval at each step; stop only where this file
 **Project rules first.** If the project has `docs/pr-rules.md`, read it and follow it. It wins over this file.
 Read the "Acceptance specs" section of `AGENTS.md` or `CLAUDE.md`. If it is missing, ask before writing specs.
 
+**Language.** These instructions are in English, but your output is not necessarily. Write plans, specs, commits, the pull request and review comments in the
+language the project uses for it: what its instructions say, otherwise what its existing code, docs, issues and commits use.
+
 **Never push, open a pull request or merge unless the user asked for that in this conversation.**
 
 ## Roles

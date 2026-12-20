@@ -14,3 +14,6 @@ Follow the "Acceptance specs" section of `AGENTS.md` or `CLAUDE.md`. If it is mi
 - When asked to remove unused steps, remove only those.
 
 Report the files you changed and what each scenario covers.
+
+**Language.** These instructions are in English, but your output is not necessarily. Write scenarios (with the Gherkin `# language:` header), step definitions and your report in the
+language the project uses for it: what its instructions say, otherwise what its existing specs, code and docs use.
