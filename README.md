@@ -4,7 +4,7 @@ Shared skills and subagents for AI coding agents (Claude Code and Codex).
 The repository root is your tool's folder: `.claude` for Claude Code, `.codex` for Codex, in your home folder or in a project.
 Claude Code uses the `.md` files in `agents/`, Codex uses the `.toml` files. Both use `skills/`.
 
-## Install
+## Install into your home dir
 
 Install in your home folder to use it in every project, or [in one project](#install-in-one-project).
 
