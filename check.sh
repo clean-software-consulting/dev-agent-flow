@@ -6,7 +6,7 @@ status=0
 
 for role in skills/create-pr/roles/*.md; do
   name="$(basename "$role" .md)"
-  for file in "agents/$name.md" "codex/agents/$name.toml"; do
+  for file in "agents/$name.md" "agents/$name.toml"; do
     [ -f "$file" ] || { echo "missing $file"; status=1; }
   done
 done
