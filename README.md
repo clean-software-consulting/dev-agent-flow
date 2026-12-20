@@ -68,10 +68,12 @@ git pull --ff-only
 
 ## Warnings
 
-- **Never run `git clean -x` in a `.claude` or `.codex` install, in your home folder or a project.** It deletes your login, settings, history and memory.
+- **Never run `git clean -x` in `~/.claude` or `~/.codex`.** It deletes your login, settings, history and memory.
+- In a project install, `git clean -x` in the project root deletes the `.agents/skills/` links, and with `-ff`
+  the whole `.claude/` or `.codex/` install.
 - This repository is public. Do not add project names, accounts, internal rules or secrets.
 - The agents prefer a project's role files over your home ones. In a pull request or a repository you do not
-  trust, check `.claude/skills/` and `.codex/skills/` before running them.
+  trust, check its `.claude/`, `.codex/` and `.agents/` folders before running them.
 - Everything on `main` is an instruction your agents follow. Review changes as you review code.
 
 ## What each project provides
