@@ -3,7 +3,9 @@
 !.gitignore
 !README.md
 !LICENSE
-!check.sh
+!.github/
+!.github/workflows/
+!.github/workflows/check.yml
 
 !agents/
 !agents/Explore.md

@@ -1,0 +1,27 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every role prompt needs a Claude Code agent and a Codex agent
+        run: |
+          status=0
+
+          for role in skills/create-pr/roles/*.md; do
+            name="$(basename "$role" .md)"
+            for file in "agents/$name.md" "agents/$name.toml"; do
+              [ -f "$file" ] || { echo "missing $file"; status=1; }
+            done
+          done
+
+          exit "$status"
