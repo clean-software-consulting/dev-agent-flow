@@ -12,11 +12,11 @@ Read the "Acceptance specs" section of `AGENTS.md` or `CLAUDE.md`. If it is miss
 **Language.** These instructions are in English, but your output is not necessarily. Write plans, specs, commits, the pull request and review comments in the
 language the project uses for it: what its instructions say, otherwise what its existing code, docs, issues and commits use.
 
-**Never push, open a pull request or merge unless the user asked for that in this conversation.**
+**Never merge unless the user asked for that in this conversation.**
 
 ## Account and authorization
 
-- A request to implement an issue does not authorize push, pull request or merge. If the request is only to prepare,
+- A request to implement an issue does not authorize merge. If the request is only to prepare,
   deliver the local changes and the commands, without publishing.
 - Check the permission (`gh repo view OWNER/REPO --json viewerPermission`, and `gh auth status` for the scopes). Check
   the account with the same token that will write (`gh api user --jq .login`), because the active `gh` account may be
