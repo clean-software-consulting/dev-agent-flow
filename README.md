@@ -59,7 +59,27 @@ ln -s ../../.codex/skills/create-issue ../../.codex/skills/create-pr .agents/ski
 - Do not also install it in your home folder: Claude Code would use the home copy of the skills and the project
   copy of the agents.
 
-## 3. Update
+## 3. Usage
+
+Start a new session after installing. In Claude Code, type `/` and the skill name. In Codex, type `$` and the skill name.
+You can also just ask in plain words.
+
+| Skill | What it does | Claude Code | Codex |
+|---|---|---|---|
+| `create-issue` | Writes an issue after searching for duplicates | `/create-issue users cannot reset their password` | `$create-issue users cannot reset their password` |
+| `create-pr` | Implements an issue and prepares the pull request | `/create-pr implement issue 12 and open the PR` | `$create-pr implement issue 12 and open the PR` |
+
+`create-pr` runs these agents for you. It pushes or merges only if you ask. You can also call one by name:
+
+| Agent | What it does | Example |
+|---|---|---|
+| `plan-reviewer` | Reviews a plan before coding starts | `Use the plan-reviewer agent on this plan` |
+| `test-writer` | Writes the acceptance specs before the code | `Use the test-writer agent for this request` |
+| `code-reviewer` | Reviews a finished change | `Use the code-reviewer agent on my current branch` |
+
+Claude Code also gets an `Explore` agent: a read-only code search on a cheaper model, which replaces the built-in one.
+
+## 4. Update
 
 In each folder where you installed it (`.claude` or `.codex`):
 
@@ -67,7 +87,7 @@ In each folder where you installed it (`.claude` or `.codex`):
 git pull --ff-only
 ```
 
-## 4. Warnings
+## 5. Warnings
 
 - **Never run `git clean -x` in `~/.claude` or `~/.codex`.** It deletes your login, settings, history and memory.
 - In a project install, `git clean -x` in the project root deletes the `.agents/skills/` links, and with `-ff`
@@ -77,7 +97,7 @@ git pull --ff-only
   trust, check its `.claude/`, `.codex/` and `.agents/` folders before running them.
 - Everything on `main` is an instruction your agents follow. Review changes as you review code.
 
-## 5. What each project provides
+## 6. What each project provides
 
 - `docs/pr-rules.md`: accounts, branches, checks, reviews and merge rules. It wins over the shared skills.
 - An **Acceptance specs** section in `AGENTS.md` or `CLAUDE.md`: spec folders, the dry-run command and the
