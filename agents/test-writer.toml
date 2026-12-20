@@ -1,3 +1,4 @@
+# For Codex. Claude Code and compatible tools use test-writer.md.
 name = "test-writer"
 description = "Owns the acceptance specs and writes them before the implementation."
 sandbox_mode = "workspace-write"

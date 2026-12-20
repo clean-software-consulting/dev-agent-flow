@@ -1,4 +1,5 @@
 ---
+# For Claude Code and tools that read its agent files. Codex uses test-writer.toml.
 name: test-writer
 description: Owns the acceptance specs and writes them before the implementation.
 model: opus

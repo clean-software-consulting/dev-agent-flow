@@ -1,3 +1,4 @@
+# For Codex. Claude Code and compatible tools use plan-reviewer.md.
 name = "plan-reviewer"
 description = "Reviews an implementation plan before coding starts."
 sandbox_mode = "read-only"

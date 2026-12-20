@@ -1,4 +1,5 @@
 ---
+# For Claude Code and tools that read its agent files. Codex uses plan-reviewer.toml.
 name: plan-reviewer
 description: Reviews an implementation plan before coding starts.
 model: opus
