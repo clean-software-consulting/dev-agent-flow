@@ -41,7 +41,9 @@ List as **Assumptions** every choice that does not come from the issue, a decisi
    a. `test-writer` writes the scenarios and step definitions and runs the dry-run.
    b. If commits are allowed, commit only the spec files (`test: acceptance spec for <slice>`); otherwise note
       their content hashes (`git hash-object`).
-   c. Implement with TDD. Never create, change or delete scenarios or step definitions.
+   c. Implement with TDD. You write and maintain the unit and component tests. Keep the existing ones passing,
+      and change or delete one only when the requested behaviour changed it, listing it in the pull request.
+      Never create, change or delete scenarios or step definitions.
    d. Done only when specs and tests pass **and** the spec files are unchanged since step b.
       If the interface or behaviour must change, send `test-writer` the new one, your request and the reason.
 6. Send the request to `code-reviewer`. Address every point or explain why not. A second, new reviewer checks
