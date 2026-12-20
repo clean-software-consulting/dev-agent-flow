@@ -33,6 +33,7 @@ so each developer installs it for themselves.
 Claude Code:
 
 ```bash
+# Hide the install from the project's git, on your machine only
 echo '.claude/' >> "$(git rev-parse --git-path info/exclude)"
 mkdir -p .claude
 git -C .claude init -b main
