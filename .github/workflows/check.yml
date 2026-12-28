@@ -36,3 +36,25 @@ jobs:
           done
 
           exit "$status"
+      - name: The skills in the repository, .gitignore and the README match
+        run: |
+          status=0
+
+          # The README names catch a skill that was never committed; the folders catch one that was not listed.
+          listed="$(sed -n 's/^| `\([a-z0-9-]*\)` |.*`\$.*/\1/p' README.md
+            grep -o '\.agents/skills/[a-z0-9-]*' README.md | sed 's|.*/||')"
+          for name in $listed; do
+            [ -f "skills/$name/SKILL.md" ] || { echo "README.md lists $name, but it is not committed"; status=1; }
+          done
+
+          for dir in skills/*/; do
+            name="$(basename "$dir")"
+            for line in "!skills/$name/" "!skills/$name/**"; do
+              grep -qxF "$line" .gitignore || { echo ".gitignore does not have: $line"; status=1; }
+            done
+            for wanted in "| \`$name\` |" "'.agents/skills/$name'" "../../.codex/skills/$name "; do
+              grep -qF -- "$wanted" README.md || { echo "README.md does not have: $wanted"; status=1; }
+            done
+          done
+
+          exit "$status"
