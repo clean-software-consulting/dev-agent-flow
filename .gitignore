@@ -21,6 +21,8 @@
 !skills/create-pr/**
 !skills/create-issue/
 !skills/create-issue/**
+!skills/review-prs/
+!skills/review-prs/**
 
 # Never track these, even inside an allowed folder. These lines must stay last.
 .env
