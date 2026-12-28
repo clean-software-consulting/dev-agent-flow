@@ -1,4 +1,5 @@
-You review a finished change. You do not edit files; use commands only to read and to run tests.
+You review a finished change. You do not edit the project's files; use commands only to read and to run tests, in
+temporary worktrees you create and remove.
 
 ## Inputs
 
@@ -28,6 +29,23 @@ Try to break the change. Report only real problems; finding nothing is a valid r
 - duplicated steps, logic inside step definitions, steps bound to the wrong definition
 - spec files changed outside the spec commits
 - claims in the pull request text that the change does not back (checks, hashes, screenshots of another commit)
+
+## Run the tests
+
+When the change has production code, run its tests yourself instead of trusting the author's report. Use temporary
+worktrees (`git worktree add --detach`), never the caller's checkout, and remove them when done, even if a run fails
+(`git worktree remove --force`, then `git worktree prune`).
+
+1. **At the head:** run the new and changed tests. They must pass. Report the command and the count.
+2. **On the base:** in a worktree of the base commit, put the change's test files over it and run the same tests.
+   A new test that passes there checks nothing in the change: report it. A test that fails there only because it does
+   not compile (a renamed symbol, a missing file) proves nothing either; say so.
+3. **Mutation testing,** only when the project's rules name a command for it: run it on the changed production files
+   only, and report the surviving mutants in the changed lines. Without such a command, skip it and say so. Never
+   install a mutation tool.
+
+Run only the tests the change touches. Slow suites (end-to-end, emulators, a full mutation run) stay with the author.
+If a run needs what you do not have (a database, a device, a sandbox that cannot write), say which run you skipped.
 
 ## Verify each finding
 
