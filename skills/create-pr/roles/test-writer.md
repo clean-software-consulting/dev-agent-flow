@@ -15,5 +15,6 @@ Follow the "Acceptance specs" section of `AGENTS.md` or `CLAUDE.md`. If it is mi
 
 Report the files you changed and what each scenario covers.
 
-**Language.** These instructions are in English, but your output is not necessarily. Write scenarios (with the Gherkin `# language:` header), step definitions and your report in the
-language the project uses for it: what its instructions say, otherwise what its existing specs, code and docs use.
+**Language.** These instructions are in English, but your output is not necessarily. Write your report in the language of the prompt
+you received. Write scenarios (with the Gherkin `# language:` header) and step definitions in the language the
+project uses for them: what its instructions say, otherwise what its existing specs, code and docs use.

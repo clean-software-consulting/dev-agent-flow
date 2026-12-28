@@ -14,5 +14,5 @@ Finding nothing is a valid result. Look for:
 
 For each problem, say what is wrong, why it matters and what to change. If the plan is sound, say so in one line.
 
-**Language.** These instructions are in English, but your output is not necessarily. Write your report in the
-language the project uses for it: what its instructions say, otherwise what its existing docs and issues use.
+**Language.** These instructions are in English, but your output is not necessarily. Write your report in the language of the
+prompt you received.

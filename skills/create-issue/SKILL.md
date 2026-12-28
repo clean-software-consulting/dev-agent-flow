@@ -6,8 +6,9 @@ description: Create a clear issue that an agent can implement and test, after se
 
 If the project has `docs/pr-rules.md` or issue rules in `AGENTS.md`, follow them; they win over this file.
 
-**Language.** These instructions are in English, but your output is not necessarily. Write the issue (title, headings and text) in the
-language the project uses for it: what its instructions say, otherwise what its existing issues and docs use.
+**Language.** These instructions are in English, but your output is not necessarily. Reply to the user in the language of their prompt.
+Write the issue (title, headings and text) in the language the project uses for it: what its instructions say,
+otherwise what its existing issues and docs use.
 
 Before creating, check with the token that will create the issue that the account is the right one
 (`gh api user --jq .login`) and can reach the repository (`gh repo view OWNER/REPO --json viewerPermission`, and
