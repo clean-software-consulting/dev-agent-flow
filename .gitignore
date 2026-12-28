@@ -23,6 +23,8 @@
 !skills/create-issue/**
 !skills/review-prs/
 !skills/review-prs/**
+!skills/dependabot-prs/
+!skills/dependabot-prs/**
 
 # Never track these, even inside an allowed folder. These lines must stay last.
 .env
